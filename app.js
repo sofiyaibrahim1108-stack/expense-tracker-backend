@@ -2,6 +2,8 @@ import express from "express"
 import mongoose from "mongoose"
 import dotenv from "dotenv"
 import cors from "cors"
+import fs from "fs";
+import path from "path";
 
 import { setUpAuthRoutes } from "./controllers/authController.js"
 import { setUpCategoryRoutes } from "./controllers/categoryController.js"
@@ -32,6 +34,12 @@ async function connectionDB() {
 app.get("/", (req, res) => {
     res.json("API running")
 })
+
+const uploadDir = path.join(process.cwd(), "uploads");
+if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+    console.log(" Uploads folder created successfully!");
+}
 
 async function startServer() {
     await connectionDB()

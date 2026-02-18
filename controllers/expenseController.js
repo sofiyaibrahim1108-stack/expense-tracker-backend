@@ -37,7 +37,7 @@ export async function getExpenses(req,res){
     try{
         const userId = req.user.userId
         
-        const expenses = await Expenses.find({userId}).populate("categoryId","name").sort({date:-1})
+        const expenses = await Expense.find({userId}).populate("categoryId","name").sort({date:-1})
 
         res.status(200).json({success:true,expenses})
     }catch(err){
@@ -51,7 +51,7 @@ export async function getExpenseById(req,res){
         const userId = req.user.userId
         const {id} = req.params
 
-        const expense = await Expense.findOne({_id:id,userId}).populate("categoryid","name")
+        const expense = await Expense.findOne({_id:id,userId}).populate("categoryId","name")
 
         if(!expense){
             return res.status(404).json({success:false,message:"Expense not found"})
@@ -66,18 +66,19 @@ export async function getExpenseById(req,res){
 export async function updateExpense(req,res){
     try{
         const userId = req.user.userId
+        const { title, description, amount, categoryId, date } = req.body
         const {id}=req.params
 
         const expense = await Expense.findOneAndUpdate(
             {_id:id,userId},
-            {title,amount,categoryId,date},
+            {title,description,amount,categoryId,date},
             {new : true}
         )
 
         if(!expense){
             return res.status(404).json({success:false,message:"Expense not found"})
         }
-        res.status(200).json({success:true,message:"Expense updated successfully"},expense)
+        res.status(200).json({success:true,message:"Expense updated successfully",expense})
     }catch(err){
         res.status(500).json({success:false,error:err.message})
     }

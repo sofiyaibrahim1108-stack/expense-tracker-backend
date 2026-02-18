@@ -29,7 +29,7 @@ export async function createCategory(req, res) {
 export async function getAllCategory(req, res) {
     try {
         const userId = req.user.userId
-        const category = await category.find({ user: userId }).sort({ createdAt: -1 })
+        const category = await Category.find({ user: userId }).sort({ createdAt: -1 })
 
         res.status(200).json({ success: true, category })
     } catch (err) {
